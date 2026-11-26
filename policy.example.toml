@@ -1,0 +1,23 @@
+# Which Okta groups can be requested, for how long, and who approves.
+# Keep this file in git so every policy change is reviewed in a pull request.
+
+# Okta profile attribute that holds the user's manager email (often synced from HR).
+manager_attribute = "managerEmail"
+
+[groups.prod-db-read]
+okta_group_id = "00g1abcd2EFGH3ijk4x7"
+description = "Read-only access to production databases"
+max_hours = 4
+approvers = ["manager"]
+
+[groups.aws-admin]
+okta_group_id = "00g9zyxw8VUTS7rqp6x7"
+description = "AWS administrator role (via Okta SSO)"
+max_hours = 2
+approvers = ["security-lead@example.com", "cto@example.com"]
+
+[groups.support-impersonation]
+okta_group_id = "00g5mnop4QRST3uvw2x7"
+description = "Customer support tool: view the product as a customer"
+max_hours = 8
+approvers = ["manager", "support-lead@example.com"]

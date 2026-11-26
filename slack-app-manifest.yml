@@ -1,0 +1,25 @@
+# Create the Slack app from this manifest (api.slack.com/apps > Create New App > From a manifest).
+# Replace jit.example.com with the HTTPS address of your service.
+display_information:
+  name: JIT Access
+  description: Request temporary access, approved by your manager
+features:
+  bot_user:
+    display_name: JIT Access
+    always_online: true
+  slash_commands:
+    - command: /jit-access
+      url: https://jit.example.com/slack/commands
+      description: Request temporary access to an Okta group
+      usage_hint: "<group> <hours> <reason>"
+oauth_config:
+  scopes:
+    bot:
+      - commands          # the /jit-access command
+      - chat:write        # post and update approval messages, private replies
+      - users:read        # look up who clicked
+      - users:read.email  # map Slack users to their Okta login (email)
+settings:
+  interactivity:
+    is_enabled: true
+    request_url: https://jit.example.com/slack/actions
